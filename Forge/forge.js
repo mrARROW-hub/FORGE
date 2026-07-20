@@ -216,4 +216,4 @@ class SimulationManager {
 // Global execution wrapper
 window.addEventListener('DOMContentLoaded', () => {
     new SimulationManager();
-});
+}); 
