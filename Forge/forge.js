@@ -1,6 +1,6 @@
 /**
  * Premium Orbital Particle Loader Architecture
- * High-performance, delta-time normalized interactive rendering pipeline.
+ * High-performance, delta-time normalized interactive rendering pipeline!
  */
 
 class Particle {
