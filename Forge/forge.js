@@ -1,6 +1,6 @@
 /**
  * Premium Orbital Particle Loader Architecture
- * High-performance, delta-time normalized interactive rendering pipeline!
+ * High-performance, delta-time normalized interactive rendering pipeline.
  */
 
 class Particle {
@@ -12,7 +12,7 @@ class Particle {
         
         // Phase and Speed Matrix
         this.angle = Math.random() * Math.PI * 2;
-        this.baseSpeed = 0.0008 + Math.random() * 0.0012; // Controlled, slow luxury drift
+        this.baseSpeed = 0.0008 + Math.random() * 0.0012; // Slow luxury drift
         
         // Physical Vector Space
         this.x = 0;
@@ -98,19 +98,19 @@ class SimulationManager {
         
         // Core Variables
         this.particles = [];
-        this.particleCount = 850; 
+        this.particleCount = 950; // Boosted slightly to keep ring density uniform at larger scale
         this.baseRadius = 0;
-        this.ringWidth = 60;
+        this.ringWidth = 65; // Balanced for the wider ring dimension
         
         // Runtime Environment Anchors
         this.lastTime = performance.now();
         this.progress = 0;
         
-        // Interaction settings
-        this.mouse = { x: -1000, y: -1000, radius: 100, strength: 1.8 };
+        // Interaction settings - Tightened radius to 50 for a highly localized response
+        this.mouse = { x: -1000, y: -1000, radius: 50, strength: 1.6 };
         
         this.initDOM();
-        this.resize(false); // Initial system scale mapping
+        this.resize(false);
         this.buildParticleCloud();
         this.bindGlobalEvents();
         this.loop(this.lastTime);
@@ -128,7 +128,7 @@ class SimulationManager {
         this.width = window.innerWidth;
         this.height = window.innerHeight;
         
-        // High-DPI Display normalization (retina screens)
+        // High-DPI Display normalization
         const dpr = window.devicePixelRatio || 1;
         this.canvas.width = this.width * dpr;
         this.canvas.height = this.height * dpr;
@@ -137,9 +137,9 @@ class SimulationManager {
         this.centerX = this.width / 2;
         this.centerY = this.height / 2;
 
-        // Responsive radial scaling bounding box mapping
-        this.baseRadius = Math.min(this.width, this.height) * 0.24;
-        if (this.baseRadius < 140) this.baseRadius = 140; // Clamped protection size
+        // Increased multiplier from 0.24 to 0.35 for a much grander orbital footprint
+        this.baseRadius = Math.min(this.width, this.height) * 0.35;
+        if (this.baseRadius < 180) this.baseRadius = 180; // Clamped protection size
     }
 
     buildParticleCloud() {
@@ -151,7 +151,6 @@ class SimulationManager {
 
     bindGlobalEvents() {
         window.addEventListener('resize', () => {
-            // Resizes smoothly without destroying current animation coordinate state
             this.resize(true);
         });
 
@@ -161,7 +160,6 @@ class SimulationManager {
         });
 
         window.addEventListener('mouseleave', () => {
-            // Push tracking structure back off-canvas safely
             this.mouse.x = -1000;
             this.mouse.y = -1000;
         });
@@ -172,7 +170,6 @@ class SimulationManager {
      */
     processLoaderMetrics(dt) {
         if (this.progress < 100) {
-            // Asymptotic deceleration pacing curve
             const balanceFactor = (100 - this.progress) * 0.012;
             const randomizedJitter = Math.random() * 0.35;
             const stepIncrement = Math.max(0.15, balanceFactor + randomizedJitter) * dt;
@@ -189,20 +186,17 @@ class SimulationManager {
      * High Performance Animation Loop Routine
      */
     loop(currentTime) {
-        // Calculate precise delta frame time (target standard: 16.67ms = 1.0)
         let dt = (currentTime - this.lastTime) / 16.666;
         this.lastTime = currentTime;
 
-        // Protection check against massive browser background tab execution delays
         if (dt > 4) dt = 4;
 
-        // Clean slate clear frame
         this.ctx.fillStyle = '#000000';
         this.ctx.fillRect(0, 0, this.width, this.height);
 
         // Core visual composite soft-glow pass
-        this.ctx.shadowBlur = 5;
-        this.ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+        this.ctx.shadowBlur = 4;
+        this.ctx.shadowColor = 'rgba(255, 255, 255, 0.3)';
 
         // Batch execution routine
         for (let i = 0; i < this.particles.length; i++) {
@@ -211,7 +205,6 @@ class SimulationManager {
             particle.draw(this.ctx);
         }
 
-        // Instantly reset blur matrix state map to maintain optimal system memory pipeline
         this.ctx.shadowBlur = 0;
 
         this.processLoaderMetrics(dt);
