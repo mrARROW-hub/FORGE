@@ -1,0 +1,69 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Fixed typo here */
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas Layout */
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto; /* Ensures mouse move events fire cleanly */
+}
+
+/* Centered Loader UI */
+.loader-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* Allows mouse interactions to pass through to the canvas */
+    user-select: none;
+}
+
+/* Premium, minimal typographic styling */
+.loader-percentage {
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums; /* Prevents text jitter during counting */
+    opacity: 0.95;
+}
+
+/* Ultra-thin loading bar track */
+.loader-bar-track {
+    width: 140px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Fluid loading fill */
+.loader-bar-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 10px;
+    transition: width 0.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
